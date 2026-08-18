@@ -1,0 +1,79 @@
+.mb-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--mb-space-3);
+  cursor: pointer;
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-body);
+  color: var(--mb-text);
+}
+
+.mb-switch--disabled { cursor: not-allowed; opacity: .55; }
+
+.mb-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 2.3rem;
+  height: 1.25rem;
+  margin: 0;
+  cursor: inherit;
+}
+
+.mb-switch__track {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  background: var(--mb-surface-sunken);
+  border: 1px solid var(--mb-line-strong);
+  border-radius: var(--mb-radius-pill);
+  transition:
+    background var(--mb-dur) var(--mb-ease),
+    border-color var(--mb-dur) var(--mb-ease);
+}
+
+.mb-switch--md .mb-switch__track { width: 2.3rem; height: 1.25rem; margin-top: .2rem; }
+.mb-switch--sm .mb-switch__track { width: 1.9rem; height: 1.05rem; margin-top: .28rem; }
+
+.mb-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  border-radius: var(--mb-radius-round);
+  background: var(--mb-surface);
+  box-shadow: var(--mb-shadow-sm);
+  transform: translateY(-50%);
+  transition: transform var(--mb-dur) var(--mb-ease);
+}
+
+.mb-switch--md .mb-switch__thumb { width: .88rem; height: .88rem; }
+.mb-switch--sm .mb-switch__thumb { width: .72rem; height: .72rem; }
+
+.mb-switch:hover .mb-switch__input:not(:disabled) ~ .mb-switch__track {
+  border-color: var(--mb-accent);
+}
+
+.mb-switch__input:checked ~ .mb-switch__track {
+  background: var(--mb-accent);
+  border-color: var(--mb-accent);
+}
+
+.mb-switch--md .mb-switch__input:checked ~ .mb-switch__track .mb-switch__thumb {
+  transform: translate(1.03rem, -50%);
+}
+.mb-switch--sm .mb-switch__input:checked ~ .mb-switch__track .mb-switch__thumb {
+  transform: translate(.83rem, -50%);
+}
+
+.mb-switch__input:focus-visible ~ .mb-switch__track {
+  outline: var(--mb-focus-width) solid var(--mb-accent-alt);
+  outline-offset: var(--mb-focus-offset);
+}
+
+.mb-switch__text { display: flex; flex-direction: column; gap: .1rem; }
+.mb-switch__label { line-height: var(--mb-leading); }
+.mb-switch__hint {
+  font-size: var(--mb-text-base);
+  color: var(--mb-text-soft);
+  line-height: var(--mb-leading);
+}

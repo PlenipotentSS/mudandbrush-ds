@@ -1,0 +1,36 @@
+.mb-text {
+  margin: 0;
+  font-family: var(--mb-font-body);
+  line-height: var(--mb-leading-body);
+  text-wrap: pretty;
+}
+
+.mb-text--xs   { font-size: var(--mb-text-xs); }
+.mb-text--sm   { font-size: var(--mb-text-sm); }
+.mb-text--base { font-size: var(--mb-text-base); }
+.mb-text--body { font-size: var(--mb-text-body); }
+.mb-text--lg   { font-size: var(--mb-text-lg); line-height: var(--mb-leading); }
+
+.mb-text--ink     { color: var(--mb-text); }
+.mb-text--soft    { color: var(--mb-text-soft); }
+.mb-text--faint   { color: var(--mb-text-faint); }
+.mb-text--mud     { color: var(--mb-accent); }
+.mb-text--brush   { color: var(--mb-accent-alt); }
+.mb-text--on-ink  { color: var(--mb-on-ink); }
+
+.mb-text--body-font { font-family: var(--mb-font-body); }
+.mb-text--display   { font-family: var(--mb-font-display); }
+/* Mulish, for meta lines and specs. Uppercase is applied by the caller. */
+.mb-text--label {
+  font-family: var(--mb-font-label);
+  letter-spacing: var(--mb-track-wide);
+}
+
+.mb-text--italic  { font-style: italic; }
+.mb-text--measure { max-width: var(--mb-measure); }
+
+.mb-text--start  { text-align: start; }
+.mb-text--center { text-align: center; }
+.mb-text--end    { text-align: end; }
+
+.mb-text--measure.mb-text--center { margin-inline: auto; }

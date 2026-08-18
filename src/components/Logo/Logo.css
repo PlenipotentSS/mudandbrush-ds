@@ -1,0 +1,27 @@
+.mb-logo {
+  display: inline-block;
+  line-height: 0;
+}
+
+/* The reversed lockup is placed on clay, glaze, or ink. The white asset needs
+   no recolouring, but if it fails to load the alt text must still be legible
+   against that dark surface. */
+.mb-logo--reversed { color: var(--mb-on-ink); }
+
+.mb-logo__img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  /* Never stretch: the aspect ratio is part of the mark. With the ratios below
+     this also means a substituted asset letterboxes rather than distorts. */
+  object-fit: contain;
+}
+
+
+/* Minimum widths from the guide — below these the mark stops reading. */
+.mb-logo--primary          .mb-logo__img { min-width: 120px; }
+.mb-logo--horizontal       .mb-logo__img,
+.mb-logo--wordmark         .mb-logo__img,
+.mb-logo--wordmark-tagline .mb-logo__img { min-width: 180px; }
+.mb-logo--monogram         .mb-logo__img,
+.mb-logo--ampersand        .mb-logo__img { min-width: 24px; }

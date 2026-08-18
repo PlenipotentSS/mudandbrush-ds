@@ -1,0 +1,25 @@
+.mb-stack { display: flex; min-width: 0; }
+
+.mb-stack--column { flex-direction: column; }
+.mb-stack--row    { flex-direction: row; }
+.mb-stack--wrap   { flex-wrap: wrap; }
+
+.mb-stack--gap-1 { gap: var(--mb-space-1); }
+.mb-stack--gap-2 { gap: var(--mb-space-2); }
+.mb-stack--gap-3 { gap: var(--mb-space-3); }
+.mb-stack--gap-4 { gap: var(--mb-space-4); }
+.mb-stack--gap-5 { gap: var(--mb-space-5); }
+.mb-stack--gap-6 { gap: var(--mb-space-6); }
+.mb-stack--gap-7 { gap: var(--mb-space-7); }
+.mb-stack--gap-8 { gap: var(--mb-space-8); }
+
+.mb-stack--align-start    { align-items: flex-start; }
+.mb-stack--align-center   { align-items: center; }
+.mb-stack--align-end      { align-items: flex-end; }
+.mb-stack--align-stretch  { align-items: stretch; }
+.mb-stack--align-baseline { align-items: baseline; }
+
+.mb-stack--justify-start   { justify-content: flex-start; }
+.mb-stack--justify-center  { justify-content: center; }
+.mb-stack--justify-end     { justify-content: flex-end; }
+.mb-stack--justify-between { justify-content: space-between; }

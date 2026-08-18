@@ -1,0 +1,66 @@
+html, body, #root { min-height: 100%; }
+
+/* The theme root paints the ground; body matches it so overscroll and any area
+   beyond the root never shows the browser's own canvas colour. */
+body { margin: 0; background: var(--mb-surface); }
+
+#root > .mb-root { min-height: 100vh; }
+
+.demo-card { flex: 1 1 12rem; }
+
+/* The guide lays classes out two-up; this reflows to one on narrow screens. */
+.demo-grid {
+  display: grid;
+  gap: var(--mb-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+}
+
+/* The header sits on a hairline, as a real site header would. */
+.demo-header {
+  padding-bottom: var(--mb-space-4);
+  border-bottom: 1px solid var(--mb-line);
+}
+
+/* Lockup gallery: an even grid rather than a left-packed flex row, so each
+   mark gets the same share of the width and its own breathing room. */
+.demo-lockups {
+  display: grid;
+  gap: var(--mb-space-7) var(--mb-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  align-items: center;
+  justify-items: center;
+}
+
+/* The two leads sit two-up and get more room than the secondary marks. */
+.demo-lockups--lead {
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+}
+
+/* Swatch grounds for the reversed lockups. Deliberately raw brand values —
+   these panels exist to prove the white files read on each one. */
+.demo-grounds {
+  display: grid;
+  gap: var(--mb-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.demo-ground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mb-space-4);
+  padding: var(--mb-space-7) var(--mb-space-5);
+  border-radius: var(--mb-radius-md);
+}
+
+.demo-ground--clay  { background: var(--mb-clay); }
+.demo-ground--glaze { background: var(--mb-glaze); }
+.demo-ground--ink   { background: var(--mb-ink); }
+
+/* A theme root pinned to light purely to hold a surface colour. Its own
+   background is suppressed so the Card inside supplies the ground — otherwise
+   a white frame would appear around the oat panel in dark mode. */
+.demo-island {
+  background: transparent;
+}

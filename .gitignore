@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Brand PDFs: large, and the guide is marked FOR REVIEW. Kept locally only.
+# The logo SVGs live in logo-source/, which IS tracked.
+brand/

@@ -1,0 +1,269 @@
+/* ─── Mud & Brush · Tokens ───────────────────────────────────────────────────
+   The three leads are taken from the LOGO ARTWORK's own fill values
+   (brand/Mud&Brush_LOGO_*.svg), which is the authority when it and the brand
+   guide disagree — decided 2026-08-17. The guide's colour page lists CLAY
+   #BD714D, GLAZE #3380AC, INK #262922; the artwork uses the values below, so
+   UI colour now matches the logo exactly.
+
+   Everything else — the greens, oat, and the glaze accents — comes from
+   Brand Guide V2 (brand/Mud & Brush Design V1.pdf), which is their only
+   source.
+
+   The studio has two sides, and the palette says so: CLAY is the Mud side,
+   GLAZE blue is the Brush side, INK carries type. Greens support as studio
+   environment. Glaze accents are secondary and sparing.
+
+   Web backgrounds are white; oat is the print paper.
+
+   Everything is prefixed --mb- so the library never collides with a host
+   application's own custom properties.
+
+   Layers below:
+     1. Brand constants — the guide's own values. Theme-invariant.
+     2. Structural      — type, space, radius, motion. Theme-invariant.
+     3. Semantic        — what components actually consume. Themed.        */
+
+/* ═══ 1. Brand constants ══════════════════════════════════════════════════ */
+
+:root {
+  /* ── The leads: sampled from the logo artwork's own fills ── */
+  --mb-ink:   #2A2C24;   /* wordmark & body */
+  --mb-clay:  #B57351;   /* the Mud side */
+  --mb-glaze: #3F7CA6;   /* the Brush side */
+
+  /* The two sides of the studio, named for what they mean. */
+  --mb-mud:   var(--mb-clay);
+  --mb-brush: var(--mb-glaze);
+
+  /* ── Support: greens & surfaces ── */
+  --mb-sage:      #57654F;
+  --mb-moss:      #363E30;
+  --mb-soft-sage: #98A488;
+  --mb-white:     #FFFFFF;   /* web ground */
+  --mb-oat:       #F4EDE0;   /* print paper */
+
+  /* ── Glaze accents: secondary, sparing ── */
+  --mb-teal:     #2C7C77;
+  --mb-celadon:  #93B3A1;
+  --mb-marigold: #E0A233;
+  --mb-coral:    #D98A6A;
+}
+
+/* ═══ 2. Structural ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Type: three faces, no mono anywhere ── */
+  --mb-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --mb-font-body:    'Newsreader', Georgia, 'Times New Roman', serif;
+  --mb-font-label:   'Mulish', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Body is 17px / 1.55 per the guide. */
+  --mb-text-xs:   0.6875rem;  /* 11px — small caps labels */
+  --mb-text-sm:   0.8125rem;  /* 13px — labels, chips */
+  --mb-text-base: 0.9375rem;  /* 15px — dense UI text */
+  --mb-text-body: 1.0625rem;  /* 17px — body copy */
+  --mb-text-lg:   1.375rem;   /* 22px */
+  --mb-text-xl:   1.75rem;    /* 28px */
+  --mb-text-2xl:  2.25rem;    /* 36px */
+  --mb-text-3xl:  3rem;       /* 48px */
+  --mb-text-4xl:  4rem;       /* 64px — hero */
+
+  --mb-leading-tight: 1.12;
+  --mb-leading:       1.4;
+  --mb-leading-body:  1.55;
+
+  /* +0.14em is the brand's tracking for uppercase labels and display caps.
+     It echoes the letterspacing in the logo's wordmark. */
+  --mb-track-label:  0.14em;
+  --mb-track-tight:  -0.01em;
+  --mb-track-normal: 0;
+  --mb-track-wide:   0.04em;
+
+  --mb-weight-label: 700;   /* Mulish 700 for labels */
+
+  /* ── Space ── */
+  --mb-space-1: 0.25rem;
+  --mb-space-2: 0.5rem;
+  --mb-space-3: 0.75rem;
+  --mb-space-4: 1rem;
+  --mb-space-5: 1.5rem;
+  --mb-space-6: 2rem;
+  --mb-space-7: 3rem;
+  --mb-space-8: 4rem;
+
+  /* ── Corners: buttons and chips are pills, panels are softly rounded ── */
+  --mb-radius-sm:   6px;    /* inputs, small surfaces */
+  --mb-radius-md:   12px;   /* cards, panels */
+  --mb-radius-lg:   18px;   /* large feature panels */
+  --mb-radius-pill: 999px;  /* buttons, chips, badges */
+  --mb-radius-round: 50%;   /* roundels */
+
+  /* ── Measure ── */
+  --mb-measure:      34rem;
+  --mb-measure-wide: 52rem;
+
+  /* ── Motion ── */
+  --mb-ease:     cubic-bezier(.2, .6, .25, 1);
+  --mb-dur-fast: 0.16s;
+  --mb-dur:      0.26s;
+  --mb-dur-slow: 0.8s;
+
+  /* ── Focus ── */
+  --mb-focus-width:  2px;
+  --mb-focus-offset: 3px;
+}
+
+/* ═══ 3. Semantic — themed ════════════════════════════════════════════════ */
+
+:root,
+[data-mb-theme='light'] {
+  /* Tells the browser which scheme this subtree paints, so scrollbars and
+     native controls follow the page instead of the operating system. */
+  color-scheme: light;
+
+  /* ── Surfaces. Web ground is white. ── */
+  --mb-surface:        #FFFFFF;
+  --mb-surface-2:      #FAF8F4;   /* a whisper of oat, for quiet panels */
+  --mb-surface-sunken: #F4EDE0;   /* oat: input wells, insets */
+  --mb-surface-ink:    #2A2C24;   /* dark bars: footers, vouchers */
+  --mb-on-ink:         #F4EDE0;   /* type on an ink surface */
+
+  /* ── Type ── */
+  --mb-text:       #2A2C24;
+  --mb-text-soft:  #57654F;   /* sage — secondary copy and meta */
+  --mb-text-faint: #98A488;   /* soft sage — placeholders, disabled */
+
+  /* ── Interactive leads, adjusted per theme for contrast ── */
+  --mb-accent:          #B57351;   /* clay */
+  --mb-accent-hi:       #986144;
+  --mb-accent-soft:     #F7EDE7;
+  --mb-on-accent:       #FFFFFF;
+  --mb-accent-alt:      #3F7CA6;   /* glaze */
+  --mb-accent-alt-hi:   #35688B;
+  --mb-accent-alt-soft: #E9F1F6;
+  --mb-on-accent-alt:   #FFFFFF;
+
+  --mb-primary:      #2A2C24;   /* ink — the default call to action */
+  --mb-primary-hi:   #363E30;   /* moss */
+  --mb-on-primary:   #F4EDE0;
+  --mb-primary-soft: #EEF0EB;
+
+  /* ── Lines ── */
+  --mb-line:        rgba(42, 44, 36, 0.14);
+  --mb-line-strong: rgba(42, 44, 36, 0.30);
+
+  /* ── Status. The guide has no error colour; see BRAND-STATUS.md. ── */
+  --mb-success:     #2C7C77;   /* teal */
+  --mb-success-ink: #1F5C58;
+  --mb-success-bg:  #E6F0EF;
+  --mb-warning:     #E0A233;   /* marigold */
+  --mb-warning-ink: #7A5510;   /* darkened for legible text */
+  --mb-warning-bg:  #FBF1DC;
+  --mb-danger:      #9C3B26;   /* derived — not in the guide */
+  --mb-danger-ink:  #9C3B26;
+  --mb-danger-bg:   #F7E7E2;
+  --mb-on-status:   #FFFFFF;
+
+  /* ── Elevation. The brand leans on hairlines, not heavy shadow. ── */
+  --mb-shadow-sm: 0 1px 2px rgba(42, 44, 36, 0.05);
+  --mb-shadow:    0 1px 2px rgba(42, 44, 36, 0.04), 0 12px 32px -16px rgba(42, 44, 36, 0.18);
+  --mb-shadow-lg: 0 2px 4px rgba(42, 44, 36, 0.05), 0 24px 56px -20px rgba(42, 44, 36, 0.24);
+}
+
+/* The guide specifies a white web ground and says nothing about dark mode.
+   This dark theme is an extension, derived from ink and moss so it stays in
+   the brand's own colours. See BRAND-STATUS.md. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mb-theme='light']) {
+    color-scheme: dark;
+
+    --mb-surface:        #1C1F18;
+    --mb-surface-2:      #2A2C24;
+    --mb-surface-sunken: #15170F;
+    --mb-surface-ink:    #0F110B;
+    --mb-on-ink:         #F4EDE0;
+
+    --mb-text:       #F4EDE0;
+    --mb-text-soft:  #B9C0AE;
+    --mb-text-faint: #8A9280;
+
+    --mb-accent:          #C99A7F;
+    --mb-accent-hi:       #D3AE96;
+    --mb-accent-soft:     #3E3125;
+    --mb-on-accent:       #1C1F18;
+    --mb-accent-alt:      #80A5BB;
+    --mb-accent-alt-hi:   #9DB7C4;
+    --mb-accent-alt-soft: #243337;
+    --mb-on-accent-alt:   #1C1F18;
+
+    --mb-primary:      #F4EDE0;
+    --mb-primary-hi:   #FFFFFF;
+    --mb-on-primary:   #1C1F18;
+    --mb-primary-soft: #2E3229;
+
+    --mb-line:        rgba(244, 237, 224, 0.16);
+    --mb-line-strong: rgba(244, 237, 224, 0.32);
+
+    --mb-success:     #7FBDB6;
+    --mb-success-ink: #A8D4CE;
+    --mb-success-bg:  #1F332F;
+    --mb-warning:     #E0A233;
+    --mb-warning-ink: #E8C182;
+    --mb-warning-bg:  #33290F;
+    --mb-danger:      #D9856E;
+    --mb-danger-ink:  #E5A18D;
+    --mb-danger-bg:   #37211A;
+    --mb-on-status:   #1C1F18;
+
+    --mb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --mb-shadow:    0 1px 2px rgba(0, 0, 0, 0.22), 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+    --mb-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.26), 0 24px 56px -18px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* An explicit choice beats the OS preference in both directions. */
+[data-mb-theme='dark'] {
+  color-scheme: dark;
+
+  --mb-surface:        #1C1F18;
+  --mb-surface-2:      #2A2C24;
+  --mb-surface-sunken: #15170F;
+  --mb-surface-ink:    #0F110B;
+  --mb-on-ink:         #F4EDE0;
+
+  --mb-text:       #F4EDE0;
+  --mb-text-soft:  #B9C0AE;
+  --mb-text-faint: #8A9280;
+
+  --mb-accent:          #C99A7F;
+  --mb-accent-hi:       #D3AE96;
+  --mb-accent-soft:     #3E3125;
+  --mb-on-accent:       #1C1F18;
+  --mb-accent-alt:      #80A5BB;
+  --mb-accent-alt-hi:   #9DB7C4;
+  --mb-accent-alt-soft: #243337;
+  --mb-on-accent-alt:   #1C1F18;
+
+  --mb-primary:      #F4EDE0;
+  --mb-primary-hi:   #FFFFFF;
+  --mb-on-primary:   #1C1F18;
+  --mb-primary-soft: #2E3229;
+
+  --mb-line:        rgba(244, 237, 224, 0.16);
+  --mb-line-strong: rgba(244, 237, 224, 0.32);
+
+  --mb-success:     #7FBDB6;
+  --mb-success-ink: #A8D4CE;
+  --mb-success-bg:  #1F332F;
+  --mb-warning:     #E0A233;
+  --mb-warning-ink: #E8C182;
+  --mb-warning-bg:  #33290F;
+  --mb-danger:      #D9856E;
+  --mb-danger-ink:  #E5A18D;
+  --mb-danger-bg:   #37211A;
+  --mb-on-status:   #1C1F18;
+
+  --mb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --mb-shadow:    0 1px 2px rgba(0, 0, 0, 0.22), 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+  --mb-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.26), 0 24px 56px -18px rgba(0, 0, 0, 0.65);
+}

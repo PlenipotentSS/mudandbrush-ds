@@ -1,0 +1,38 @@
+.mb-class-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mb-space-2);
+  padding: var(--mb-space-5);
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-radius-md);
+  color: var(--mb-text);
+  text-decoration: none;
+  transition:
+    border-color var(--mb-dur) var(--mb-ease),
+    box-shadow var(--mb-dur) var(--mb-ease);
+}
+
+/* Side label and price share a baseline, as in the guide's class list. */
+.mb-class-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mb-space-4);
+}
+
+.mb-class-card__body { margin-top: var(--mb-space-1); }
+
+.mb-class-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mb-space-2);
+  margin-top: var(--mb-space-2);
+}
+
+.mb-class-card__action { margin-top: var(--mb-space-3); }
+
+.mb-class-card--link:hover {
+  border-color: var(--mb-line-strong);
+  box-shadow: var(--mb-shadow);
+}

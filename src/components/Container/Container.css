@@ -1,0 +1,8 @@
+.mb-container { width: 100%; }
+
+.mb-container--measure { max-width: var(--mb-measure); }
+.mb-container--wide    { max-width: var(--mb-measure-wide); }
+.mb-container--full    { max-width: none; }
+
+.mb-container--center { margin-inline: auto; }
+.mb-container--padded { padding: clamp(1.5rem, 5vw, 4rem); }

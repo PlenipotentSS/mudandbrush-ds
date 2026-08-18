@@ -1,0 +1,49 @@
+/* ─── Mud & Brush · Base ─────────────────────────────────────────────────────
+   Scoped to the theme root, never to the host's <body>. A design system may
+   not decide the page's margin — only the surface it owns.                  */
+
+.mb-root {
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-body);
+  line-height: var(--mb-leading-body);
+  color: var(--mb-text);
+  background: var(--mb-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mb-root *,
+.mb-root *::before,
+.mb-root *::after {
+  box-sizing: border-box;
+}
+
+/* One focus treatment everywhere: a glaze ring, which stays visible against
+   ink, clay, and white alike. Never removed. */
+.mb-root :focus-visible {
+  outline: var(--mb-focus-width) solid var(--mb-accent-alt);
+  outline-offset: var(--mb-focus-offset);
+}
+
+.mb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-root *,
+  .mb-root *::before,
+  .mb-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

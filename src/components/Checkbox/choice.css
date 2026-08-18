@@ -1,0 +1,96 @@
+/* Shared by Checkbox and Radio. */
+.mb-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--mb-space-3);
+  cursor: pointer;
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-body);
+  color: var(--mb-text);
+}
+
+.mb-choice--disabled { cursor: not-allowed; opacity: .55; }
+
+/* The real input stays in the layout for focus and hit-testing, but invisible. */
+.mb-choice__input {
+  position: absolute;
+  opacity: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  cursor: inherit;
+}
+
+.mb-choice__box {
+  position: relative;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: .28rem;
+  background: var(--mb-surface-sunken);
+  border: 1px solid var(--mb-line-strong);
+  border-radius: var(--mb-radius-sm);
+  transition:
+    background var(--mb-dur-fast) var(--mb-ease),
+    border-color var(--mb-dur-fast) var(--mb-ease);
+}
+
+.mb-choice--radio .mb-choice__box { border-radius: var(--mb-radius-round); }
+
+.mb-choice:hover .mb-choice__input:not(:disabled) ~ .mb-choice__box {
+  border-color: var(--mb-accent);
+}
+
+/* Checked state is clay — the Mud side, and the brand's affirmative colour. */
+.mb-choice__input:checked ~ .mb-choice__box,
+.mb-choice__input:indeterminate ~ .mb-choice__box {
+  background: var(--mb-accent);
+  border-color: var(--mb-accent);
+}
+
+.mb-choice__input:checked ~ .mb-choice__box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: .3rem;
+  height: .58rem;
+  border-right: 2px solid var(--mb-on-accent);
+  border-bottom: 2px solid var(--mb-on-accent);
+  transform: translate(-50%, -55%) rotate(45deg);
+}
+
+.mb-choice--radio .mb-choice__input:checked ~ .mb-choice__box::after {
+  width: .4rem;
+  height: .4rem;
+  border: 0;
+  border-radius: var(--mb-radius-round);
+  background: var(--mb-on-accent);
+  transform: translate(-50%, -50%);
+  top: 50%;
+}
+
+.mb-choice__input:indeterminate ~ .mb-choice__box::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .52rem;
+  height: 2px;
+  background: var(--mb-on-accent);
+  transform: translate(-50%, -50%);
+}
+
+.mb-choice__input:focus-visible ~ .mb-choice__box {
+  outline: var(--mb-focus-width) solid var(--mb-accent-alt);
+  outline-offset: var(--mb-focus-offset);
+}
+
+.mb-choice__text { display: flex; flex-direction: column; gap: .1rem; }
+.mb-choice__label { line-height: var(--mb-leading); }
+.mb-choice__hint {
+  font-size: var(--mb-text-base);
+  color: var(--mb-text-soft);
+  line-height: var(--mb-leading);
+}

@@ -1,0 +1,40 @@
+/* The well shared by every text-entry control. Oat, so forms feel like the
+   studio's paper rather than a generic grey box. */
+.mb-control {
+  width: 100%;
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-body);
+  line-height: var(--mb-leading);
+  color: var(--mb-text);
+  background: var(--mb-surface-sunken);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-radius-sm);
+  padding: .65rem .85rem;
+  transition:
+    border-color var(--mb-dur) var(--mb-ease),
+    background var(--mb-dur) var(--mb-ease);
+}
+
+.mb-control::placeholder { color: var(--mb-text-faint); }
+
+.mb-control:hover:not(:disabled):not([aria-invalid='true']) {
+  border-color: var(--mb-line-strong);
+}
+
+.mb-control:focus {
+  background: var(--mb-surface);
+  border-color: var(--mb-accent-alt);
+}
+
+.mb-control:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.mb-control[aria-invalid='true'] {
+  border-color: var(--mb-danger);
+  background: var(--mb-danger-bg);
+}
+
+.mb-control--sm { padding: .45rem .65rem; font-size: var(--mb-text-base); }
+.mb-control--lg { padding: .9rem 1rem;    font-size: var(--mb-text-lg); }

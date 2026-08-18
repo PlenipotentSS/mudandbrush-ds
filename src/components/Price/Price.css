@@ -1,0 +1,32 @@
+.mb-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35em;
+  font-family: var(--mb-font-display);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mb-price--sm { font-size: var(--mb-text-lg); }
+.mb-price--md { font-size: var(--mb-text-xl); }
+.mb-price--lg { font-size: var(--mb-text-2xl); }
+
+.mb-price--ink    { color: var(--mb-text); }
+.mb-price--mud    { color: var(--mb-accent); }
+.mb-price--brush  { color: var(--mb-accent-alt); }
+.mb-price--on-ink { color: var(--mb-on-ink); }
+
+/* "from" stays quiet and small — it qualifies the number, it isn't the number. */
+.mb-price__from {
+  font-family: var(--mb-font-body);
+  font-size: .55em;
+  font-style: italic;
+  color: var(--mb-text-soft);
+}
+
+.mb-price__was {
+  font-family: var(--mb-font-body);
+  font-size: .5em;
+  color: var(--mb-text-faint);
+  text-decoration: line-through;
+}

@@ -1,0 +1,34 @@
+.mb-heading {
+  margin: 0;
+  font-family: var(--mb-font-display);
+  font-weight: 500;
+  line-height: var(--mb-leading-tight);
+  letter-spacing: var(--mb-track-tight);
+  color: var(--mb-text);
+  text-wrap: balance;
+}
+
+/* Display caps — the logo echo. Uppercase at the brand's +0.14em tracking. */
+.mb-heading--caps {
+  text-transform: uppercase;
+  letter-spacing: var(--mb-track-label);
+  font-weight: 400;
+}
+
+.mb-heading--italic { font-style: italic; }
+
+.mb-heading--ink   { color: var(--mb-text); }
+.mb-heading--soft  { color: var(--mb-text-soft); }
+.mb-heading--mud   { color: var(--mb-accent); }
+.mb-heading--brush { color: var(--mb-accent-alt); }
+.mb-heading--on-ink { color: var(--mb-on-ink); }
+
+.mb-heading--sm  { font-size: var(--mb-text-lg); }
+.mb-heading--md  { font-size: var(--mb-text-xl); }
+.mb-heading--lg  { font-size: var(--mb-text-2xl); }
+.mb-heading--xl  { font-size: var(--mb-text-3xl); }
+.mb-heading--2xl { font-size: clamp(2.5rem, 7vw, var(--mb-text-4xl)); }
+
+.mb-heading--start  { text-align: start; }
+.mb-heading--center { text-align: center; }
+.mb-heading--end    { text-align: end; }

@@ -1,0 +1,19 @@
+/* The uppercase label that names a section — or, with tone mud/brush, which
+   side of the studio something belongs to. Mulish 700 at +0.14em. */
+.mb-eyebrow {
+  margin: 0;
+  font-family: var(--mb-font-label);
+  font-size: var(--mb-text-sm);
+  font-weight: var(--mb-weight-label);
+  letter-spacing: var(--mb-track-label);
+  text-transform: uppercase;
+  line-height: var(--mb-leading);
+}
+
+.mb-eyebrow--sm { font-size: var(--mb-text-xs); }
+
+.mb-eyebrow--mud    { color: var(--mb-accent); }
+.mb-eyebrow--brush  { color: var(--mb-accent-alt); }
+.mb-eyebrow--sage   { color: var(--mb-text-soft); }
+.mb-eyebrow--ink    { color: var(--mb-text); }
+.mb-eyebrow--on-ink { color: var(--mb-on-ink); }

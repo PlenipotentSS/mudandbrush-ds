@@ -1,0 +1,25 @@
+.mb-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mb-font-label);
+  font-weight: var(--mb-weight-label);
+  letter-spacing: var(--mb-track-label);
+  text-transform: uppercase;
+  border-radius: var(--mb-radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.mb-chip--sm { font-size: 0.625rem;         padding: .2rem .6rem; }
+.mb-chip--md { font-size: var(--mb-text-xs); padding: .35rem .8rem; }
+
+.mb-chip--outline { background: transparent; }
+.mb-chip--outline.mb-chip--ink   { border-color: var(--mb-line-strong); color: var(--mb-text); }
+.mb-chip--outline.mb-chip--sage  { border-color: var(--mb-line-strong); color: var(--mb-text-soft); }
+.mb-chip--outline.mb-chip--mud   { border-color: var(--mb-accent);      color: var(--mb-accent); }
+.mb-chip--outline.mb-chip--brush { border-color: var(--mb-accent-alt);  color: var(--mb-accent-alt); }
+
+.mb-chip--soft.mb-chip--ink   { background: var(--mb-primary-soft);    color: var(--mb-text); }
+.mb-chip--soft.mb-chip--sage  { background: var(--mb-surface-2);       color: var(--mb-text-soft); }
+.mb-chip--soft.mb-chip--mud   { background: var(--mb-accent-soft);     color: var(--mb-accent-hi); }
+.mb-chip--soft.mb-chip--brush { background: var(--mb-accent-alt-soft); color: var(--mb-accent-alt-hi); }

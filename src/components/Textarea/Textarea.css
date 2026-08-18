@@ -1,0 +1,4 @@
+.mb-textarea {
+  resize: vertical;
+  min-height: 5rem;
+}

@@ -1,0 +1,40 @@
+.mb-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mb-space-2);
+}
+
+/* Field labels use the same uppercase Mulish as every other label in the
+   system, so a form reads as part of the brand rather than as browser chrome. */
+.mb-field__label {
+  font-family: var(--mb-font-label);
+  font-size: var(--mb-text-sm);
+  font-weight: var(--mb-weight-label);
+  letter-spacing: var(--mb-track-label);
+  text-transform: uppercase;
+  color: var(--mb-text-soft);
+}
+
+.mb-field--invalid .mb-field__label { color: var(--mb-danger-ink); }
+.mb-field--disabled { opacity: .55; }
+
+.mb-field__required {
+  margin-left: .3em;
+  color: var(--mb-accent);
+}
+
+.mb-field__hint {
+  margin: calc(var(--mb-space-1) * -1) 0 0;
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-base);
+  line-height: var(--mb-leading);
+  color: var(--mb-text-soft);
+}
+
+.mb-field__error {
+  margin: 0;
+  font-family: var(--mb-font-body);
+  font-size: var(--mb-text-base);
+  line-height: var(--mb-leading);
+  color: var(--mb-danger-ink);
+}
