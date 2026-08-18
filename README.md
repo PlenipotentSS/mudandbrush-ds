@@ -2,6 +2,9 @@
 
 The component library for Mud &amp; Brush Pottery Studio, built to **Brand Guide V2**.
 
+**[Live showcase →](http://www.stevenstevenson.com/mudandbrush-ds/)** — every
+component and variant, in both themes.
+
 The studio has two sides and the palette says so: **clay** is the Mud side,
 **glaze** blue is the Brush side, **ink** carries type. Greens support as studio
 environment. Web backgrounds are white; oat is the print paper.
@@ -240,8 +243,16 @@ Every check is negative-tested: breaking each one makes it fail.
 
 ## Review
 
+The showcase is published at
+<http://www.stevenstevenson.com/mudandbrush-ds/> on every push to `main`, by
+`.github/workflows/pages.yml` — which runs `npm run check` first, so a failing
+gate blocks the deploy.
+
+Locally:
+
 ```bash
-npm run demo
+npm run demo          # dev server on :5273
+npm run demo:build    # production build into demo/dist
 ```
 
 Every component and variant in both themes, with the guide's own class list and
