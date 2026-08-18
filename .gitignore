@@ -6,3 +6,10 @@ dist/
 # Brand PDFs: large, and the guide is marked FOR REVIEW. Kept locally only.
 # The logo SVGs live in logo-source/, which IS tracked.
 brand/
+
+# design-sync: staged converter, generated bundle, machine state
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

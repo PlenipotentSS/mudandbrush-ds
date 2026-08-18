@@ -512,6 +512,18 @@ if (css) {
     )
   }
 
+  // :indeterminate must be scoped to checkboxes. A radio in a group with
+  // nothing selected also matches it, and unscoped rules render every such
+  // radio as filled with the mixed-state dash.
+  for (const m of css.matchAll(/([^{}]*:indeterminate[^{}]*)\{/g)) {
+    const sel = m[1].trim()
+    check(
+      /\[type=["']?checkbox["']?\]/.test(sel),
+      `\`${sel}\` applies :indeterminate without scoping to [type=checkbox] — ` +
+        'it will also hit radios whose group has no selection',
+    )
+  }
+
   // A checkbox, radio or switch must centre on the first line of its label by
   // deriving the offset from --mb-control-line. A hand-tuned margin-top drifts
   // the moment type or leading changes — which is how these ended up sitting

@@ -47,7 +47,10 @@
 
 /* Checked state is clay — the Mud side, and the brand's affirmative colour. */
 .mb-choice__input:checked ~ .mb-choice__box,
-.mb-choice__input:indeterminate ~ .mb-choice__box {
+/* [type=checkbox] is load-bearing: an unchecked radio whose group has nothing
+   selected also matches :indeterminate, and would otherwise render as filled
+   with the mixed-state dash. */
+.mb-choice__input[type='checkbox']:indeterminate ~ .mb-choice__box {
   background: var(--mb-accent);
   border-color: var(--mb-accent);
 }
@@ -74,7 +77,7 @@
   top: 50%;
 }
 
-.mb-choice__input:indeterminate ~ .mb-choice__box::after {
+.mb-choice__input[type='checkbox']:indeterminate ~ .mb-choice__box::after {
   content: '';
   position: absolute;
   left: 50%;

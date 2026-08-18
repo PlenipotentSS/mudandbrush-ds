@@ -1,0 +1,17 @@
+{
+  "projectId": "1a5acba1-7548-4e61-a4d3-a59e9118c5d6",
+  "shape": "package",
+  "pkg": "@mudandbrush/design-system",
+  "globalName": "MudAndBrush",
+  "buildCmd": "npm run build",
+  "srcDir": "src",
+  "tsconfig": "tsconfig.json",
+  "cssEntry": "dist/index.css",
+  "provider": {
+    "component": "ThemeProvider",
+    "props": {
+      "defaultPreference": "light"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
