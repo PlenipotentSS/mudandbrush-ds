@@ -159,7 +159,7 @@ brand about ease and access; the gate fails if it reappears.
 | Layout | `Stack`, `Container`, `Divider` |
 | Surfaces | `Card`, `ClassCard` |
 | Actions | `Button` |
-| Forms | `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch` |
+| Forms | `Field`, `Input`, `PasswordInput`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch` |
 | Feedback | `Chip`, `Badge`, `Alert` |
 
 ### Three things the brand insists on

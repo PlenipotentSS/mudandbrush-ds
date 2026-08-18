@@ -9,7 +9,7 @@
   background: var(--mb-surface-sunken);
   border: 1px solid var(--mb-line);
   border-radius: var(--mb-radius-sm);
-  padding: .65rem .85rem;
+  padding: var(--mb-control-pad-y) var(--mb-control-pad-x);
   transition:
     border-color var(--mb-dur) var(--mb-ease),
     background var(--mb-dur) var(--mb-ease);
@@ -36,5 +36,15 @@
   background: var(--mb-danger-bg);
 }
 
-.mb-control--sm { padding: .45rem .65rem; font-size: var(--mb-text-base); }
-.mb-control--lg { padding: .9rem 1rem;    font-size: var(--mb-text-lg); }
+/* Size variants set the tokens, so every control and every adornment offset
+   follows automatically. */
+.mb-control--sm {
+  --mb-control-pad-y: 0.45rem;
+  --mb-control-pad-x: 0.65rem;
+  font-size: var(--mb-text-base);
+}
+.mb-control--lg {
+  --mb-control-pad-y: 0.9rem;
+  --mb-control-pad-x: 1rem;
+  font-size: var(--mb-text-lg);
+}

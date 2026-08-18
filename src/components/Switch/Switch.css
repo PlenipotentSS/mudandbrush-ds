@@ -1,4 +1,9 @@
 .mb-switch {
+  /* Track geometry in one place; the thumb and its travel derive from it. */
+  --mb-switch-w: 2.3rem;
+  --mb-switch-h: 1.25rem;
+  --mb-switch-inset: 2px;
+
   position: relative;
   display: inline-flex;
   align-items: flex-start;
@@ -14,16 +19,22 @@
 .mb-switch__input {
   position: absolute;
   opacity: 0;
-  width: 2.3rem;
-  height: 1.25rem;
+  width: var(--mb-switch-w);
+  height: var(--mb-switch-h);
   margin: 0;
   cursor: inherit;
 }
+
+.mb-switch--sm { --mb-switch-w: 1.9rem; --mb-switch-h: 1.05rem; }
 
 .mb-switch__track {
   position: relative;
   flex: none;
   display: inline-block;
+  width: var(--mb-switch-w);
+  height: var(--mb-switch-h);
+  /* Centred on the first line of the label. */
+  margin-top: calc((var(--mb-control-line) - var(--mb-switch-h)) / 2);
   background: var(--mb-surface-sunken);
   border: 1px solid var(--mb-line-strong);
   border-radius: var(--mb-radius-pill);
@@ -32,13 +43,10 @@
     border-color var(--mb-dur) var(--mb-ease);
 }
 
-.mb-switch--md .mb-switch__track { width: 2.3rem; height: 1.25rem; margin-top: .2rem; }
-.mb-switch--sm .mb-switch__track { width: 1.9rem; height: 1.05rem; margin-top: .28rem; }
-
 .mb-switch__thumb {
   position: absolute;
   top: 50%;
-  left: 2px;
+  left: var(--mb-switch-inset);
   border-radius: var(--mb-radius-round);
   background: var(--mb-surface);
   box-shadow: var(--mb-shadow-sm);
@@ -46,8 +54,10 @@
   transition: transform var(--mb-dur) var(--mb-ease);
 }
 
-.mb-switch--md .mb-switch__thumb { width: .88rem; height: .88rem; }
-.mb-switch--sm .mb-switch__thumb { width: .72rem; height: .72rem; }
+.mb-switch__thumb {
+  width: calc(var(--mb-switch-h) - var(--mb-switch-inset) * 2);
+  height: calc(var(--mb-switch-h) - var(--mb-switch-inset) * 2);
+}
 
 .mb-switch:hover .mb-switch__input:not(:disabled) ~ .mb-switch__track {
   border-color: var(--mb-accent);
@@ -58,11 +68,10 @@
   border-color: var(--mb-accent);
 }
 
-.mb-switch--md .mb-switch__input:checked ~ .mb-switch__track .mb-switch__thumb {
-  transform: translate(1.03rem, -50%);
-}
-.mb-switch--sm .mb-switch__input:checked ~ .mb-switch__track .mb-switch__thumb {
-  transform: translate(.83rem, -50%);
+/* Travel is the track width less the thumb and both insets, which reduces to
+   width - height. One rule covers every size. */
+.mb-switch__input:checked ~ .mb-switch__track .mb-switch__thumb {
+  transform: translate(calc(var(--mb-switch-w) - var(--mb-switch-h)), -50%);
 }
 
 .mb-switch__input:focus-visible ~ .mb-switch__track {

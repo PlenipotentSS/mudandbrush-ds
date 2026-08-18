@@ -28,6 +28,7 @@
 @import '../components/Field/Field.css';
 @import '../components/Input/control.css';
 @import '../components/Textarea/Textarea.css';
+@import '../components/PasswordInput/PasswordInput.css';
 @import '../components/Select/Select.css';
 @import '../components/Checkbox/choice.css';
 @import '../components/Switch/Switch.css';

@@ -15,6 +15,7 @@ import {
   Heading,
   Input,
   Logo,
+  PasswordInput,
   Price,
   Radio,
   Roundel,
@@ -144,7 +145,26 @@ function Showcase() {
           as="header"
           className="demo-header"
         >
-          <Logo src={logoHorizontal} reversedSrc={logoHorizontalReversed} lockup="horizontal" width={200} />
+          {/* The inline lockup needs horizontal room it does not have on a
+              phone, so below the breakpoint the ampersand stands in. Both are
+              rendered and one is hidden in CSS — no JS, no swap on resize, and
+              nothing shifts while a media query resolves. */}
+          <span className="demo-mark">
+            <Logo
+              className="demo-mark__wide"
+              src={logoHorizontal}
+              reversedSrc={logoHorizontalReversed}
+              lockup="horizontal"
+              width={200}
+            />
+            <Logo
+              className="demo-mark__compact"
+              src={logoAmpersand}
+              lockup="ampersand"
+              width={40}
+              alt="Mud &amp; Brush Pottery Studio"
+            />
+          </span>
           <Stack direction="row" gap={4} align="center" wrap>
             <Text as="span" size="base" font="label" tone="soft">Classes</Text>
             <Text as="span" size="base" font="label" tone="soft">The studio</Text>
@@ -361,7 +381,24 @@ function Showcase() {
               </Field>
 
               <Field label="Email" error="That doesn't look like an email address.">
-                <Input defaultValue="ana@" />
+                <Input type="email" autoComplete="email" defaultValue="ana@" />
+              </Field>
+
+              <Field label="Phone" hint="So we can text you if a class moves.">
+                <Input
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="(555) 014-2278"
+                />
+              </Field>
+
+              <Field label="Password" hint="At least 8 characters.">
+                <PasswordInput autoComplete="new-password" defaultValue="wheelthrown" />
+              </Field>
+
+              <Field label="Confirm password" error="These don't match.">
+                <PasswordInput autoComplete="new-password" revealable={false} defaultValue="wheelthrow" />
               </Field>
 
               <Field label="Which class?" hint="Pick a starting point.">

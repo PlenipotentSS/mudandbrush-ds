@@ -7,7 +7,9 @@
 .mb-select__control {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 2.4rem;
+  /* Derived, so the gap either side of the chevron matches the text inset at
+     every size instead of being a fixed 2.4rem. */
+  padding-right: calc(var(--mb-control-pad-x) + var(--mb-control-adornment));
   cursor: pointer;
 }
 
@@ -15,7 +17,7 @@
 .mb-select__chevron {
   position: absolute;
   top: 50%;
-  right: 1rem;
+  right: var(--mb-control-pad-x);
   width: .45rem;
   height: .45rem;
   pointer-events: none;

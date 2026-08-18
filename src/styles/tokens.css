@@ -108,6 +108,21 @@
   --mb-dur:      0.26s;
   --mb-dur-slow: 0.8s;
 
+  /* ── Form controls ──
+     One pair of values drives the inset of every text control, so an Input, a
+     Textarea and a Select are padded identically. The size variants override
+     these two properties rather than re-declaring `padding`, and anything that
+     needs room for an adornment (the Select's chevron, the password toggle)
+     derives it from --mb-control-pad-x plus --mb-control-adornment. */
+  --mb-control-pad-y:    0.65rem;
+  --mb-control-pad-x:    0.85rem;
+  --mb-control-adornment: 1.5rem;   /* space an in-field control occupies */
+
+  /* The height of one line of body text. A checkbox, radio or switch centres
+     itself against the FIRST line of its label using this, rather than a
+     hand-tuned nudge that drifts whenever type or leading changes. */
+  --mb-control-line: calc(var(--mb-text-body) * var(--mb-leading));
+
   /* ── Focus ── */
   --mb-focus-width:  2px;
   --mb-focus-offset: 3px;

@@ -38,7 +38,7 @@ export function renderAll() {
   const {
     ThemeProvider, Logo, Heading, Text, Eyebrow, Price, Stack, Container,
     Divider, Card, ClassCard, Roundel, Button, Chip, Field, Input, Textarea,
-    Select, Checkbox, Radio, Switch, Badge, Alert,
+    Select, Checkbox, Radio, Switch, Badge, Alert, PasswordInput,
   } = DS
 
   r('Logo',      <Logo src="/logo.svg" lockup="horizontal" />)
@@ -95,12 +95,16 @@ export function renderAll() {
   r('Select',    <Select placeholder="P"><option value="1">One</option></Select>)
   r('Textarea',  <Textarea placeholder="P" />)
   r('Input',     <Input placeholder="P" />)
+  r('Password',  <PasswordInput />)
+  r('PasswordNo',<PasswordInput revealable={false} autoComplete="new-password" />)
+  r('Phone',     <Input type="tel" inputMode="tel" autoComplete="tel" />)
 
   // Field must wire the control it wraps.
   r('FieldOk',   <Field label="L" hint="H" required><Input /></Field>)
   r('FieldErr',  <Field label="L" hint="H" error="Bad"><Input /></Field>)
   r('FieldSel',  <Field label="L" error="Bad"><Select><option>x</option></Select></Field>)
   r('FieldTxt',  <Field label="L" hint="H"><Textarea /></Field>)
+  r('FieldPwd',  <Field label="L" hint="H" error="Bad"><PasswordInput /></Field>)
   r('FieldDis',  <Field label="L" disabled><Input /></Field>)
 
   // Theme root, both explicit themes.
@@ -148,6 +152,18 @@ try {
 /* ── Markup assertions ── */
 const has = (key, needle) =>
   check(rendered[key]?.includes(needle), `${key}: expected markup to contain \`${needle}\``)
+
+/**
+ * Attribute presence, case-insensitively. React's server renderer emits some
+ * attributes camelCase (autoComplete, inputMode) and others lowercased; HTML
+ * attribute names are case-insensitive, so asserting one exact spelling makes
+ * the check brittle across React versions rather than more correct.
+ */
+const hasAttr = (key, attr, value) =>
+  check(
+    new RegExp(`${attr}="${value}"`, 'i').test(rendered[key] ?? ''),
+    `${key}: expected attribute ${attr}="${value}"`,
+  )
 
 if (Object.keys(rendered).length) {
   has('Logo', 'mb-logo--horizontal')
@@ -232,6 +248,24 @@ if (Object.keys(rendered).length) {
   has('Checkbox', 'type="checkbox"')
   has('Radio', 'type="radio"')
   has('Switch', 'role="switch"')
+  // Password field: starts masked, offers a labelled reveal, and reports state.
+  has('Password', 'type="password"')
+  has('Password', 'mb-password__toggle')
+  has('Password', 'aria-pressed="false"')
+  has('Password', '>Show<')
+  hasAttr('Password', 'autocomplete', 'current-password')
+  hasAttr('PasswordNo', 'autocomplete', 'new-password')
+  check(
+    !rendered.PasswordNo?.includes('mb-password__toggle'),
+    'PasswordNo: revealable={false} must not render a reveal control',
+  )
+  check(
+    !rendered.Password?.includes('type="text"'),
+    'Password: must render masked, not as plain text',
+  )
+  has('Phone', 'type="tel"')
+  hasAttr('Phone', 'inputmode', 'tel')
+  hasAttr('Phone', 'autocomplete', 'tel')
   has('Select', 'mb-select__chevron')
   has('Select', 'disabled')             // the placeholder option
   // The guide specifies a white web background, so the default must be light —
@@ -257,7 +291,7 @@ if (Object.keys(rendered).length) {
   // Field wiring: the label must point at the control, and the control must
   // point back at its description. Both directions, or the field is broken
   // for anyone using a screen reader.
-  for (const key of ['FieldOk', 'FieldErr', 'FieldSel', 'FieldTxt']) {
+  for (const key of ['FieldOk', 'FieldErr', 'FieldSel', 'FieldTxt', 'FieldPwd']) {
     const html = rendered[key] ?? ''
     const forMatch = html.match(/for="([^"]+)"/)
     const idMatch = html.match(/id="([^"]+-control)"/)
@@ -300,6 +334,10 @@ if (Object.keys(rendered).length) {
   check(
     rendered.FieldOk?.includes('required'),
     'FieldOk: required did not reach the control',
+  )
+  check(
+    rendered.FieldPwd?.includes('aria-invalid="true"'),
+    'FieldPwd: error state did not reach the password input',
   )
 }
 
@@ -441,6 +479,59 @@ if (css) {
     const ratio = contrast(fg, bg)
     const grade = ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA-large only' : 'FAIL'
     note.push(`contrast ${label}: ${ratio.toFixed(2)}:1 (${grade})`)
+  }
+
+  // Every text control must take its inset from the same two tokens, so an
+  // Input, a Textarea and a Select cannot drift apart. Adornment offsets must be
+  // derived from those tokens too, or the gap beside a chevron or a reveal
+  // control changes with the size variant while the text inset does not.
+  const controlBlock = css.match(/\.mb-control \{([^}]*)\}/)?.[1] ?? ''
+  check(
+    /padding:\s*var\(--mb-control-pad-y\)\s+var\(--mb-control-pad-x\)/.test(controlBlock),
+    '.mb-control must pad from --mb-control-pad-y / --mb-control-pad-x',
+  )
+  for (const variant of ['sm', 'lg']) {
+    const block = css.match(new RegExp(`\\.mb-control--${variant} \\{([^}]*)\\}`))?.[1] ?? ''
+    check(
+      /--mb-control-pad-y:/.test(block) && /--mb-control-pad-x:/.test(block),
+      `.mb-control--${variant} must override the padding tokens, not re-declare \`padding\``,
+    )
+    check(
+      !/^\s*padding:/m.test(block),
+      `.mb-control--${variant} re-declares \`padding\`, which breaks the derived adornment offsets`,
+    )
+  }
+  for (const [sel, what] of [
+    ['\\.mb-select__control', "the Select's chevron"],
+    ['\\.mb-password--revealable \\.mb-control', "the password reveal control"],
+  ]) {
+    const block = css.match(new RegExp(`${sel} \\{([^}]*)\\}`))?.[1] ?? ''
+    check(
+      /padding-right:\s*calc\([^)]*--mb-control-pad-x/.test(block),
+      `the space for ${what} must derive from --mb-control-pad-x, not a fixed value`,
+    )
+  }
+
+  // A checkbox, radio or switch must centre on the first line of its label by
+  // deriving the offset from --mb-control-line. A hand-tuned margin-top drifts
+  // the moment type or leading changes — which is how these ended up sitting
+  // ~1.3px low against their labels.
+  for (const [sel, what] of [
+    ['\\.mb-choice__box', 'the checkbox/radio box'],
+    ['\\.mb-switch__track', 'the switch track'],
+  ]) {
+    // Scan every rule for the selector: a split rule would otherwise let a
+    // fixed margin-top hide in the block this check does not look at.
+    const blocks = [...css.matchAll(new RegExp(`${sel} \\{([^}]*)\\}`, 'g'))].map((m) => m[1])
+    const margins = blocks
+      .map((b) => b.match(/margin-top:\s*([^;]+)/)?.[1]?.trim())
+      .filter(Boolean)
+    const margin = margins.at(-1)   // the last declaration is the one that wins
+    check(
+      margin && /calc\(.*--mb-control-line/.test(margin),
+      `${what} must centre on the first label line via --mb-control-line, ` +
+        `not a fixed margin-top (found: ${margin ?? 'none'})`,
+    )
   }
 
   // "Web backgrounds are white" — the guide states it outright.

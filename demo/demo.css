@@ -64,3 +64,15 @@ body { margin: 0; background: var(--mb-surface); }
 .demo-island {
   background: transparent;
 }
+
+/* Header mark: the inline lockup where there is room, the ampersand where there
+   is not. Both render; CSS picks one, so there is no resize handler and no
+   flash while a media query resolves. */
+.demo-mark__compact { display: none; }
+
+/* 700px, in px deliberately: the ask is about viewport width, and a rem-based
+   breakpoint would move with the reader's base font size. */
+@media (max-width: 700px) {
+  .demo-mark__wide { display: none; }
+  .demo-mark__compact { display: inline-block; }
+}
